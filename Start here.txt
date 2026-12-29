@@ -1,0 +1,26 @@
+PERSONAL EXPENSE TRACKER
+
+Extract the ZIP and open ExpenseTracker.exe on Windows 10 or 11 with .NET Framework 4.8.
+To edit the code, open ExpenseTracker.sln in Visual Studio with .NET desktop development and the 4.8 targeting pack. Press F5. The controls are created in C#.
+
+First demonstration
+1. Enter a username and a password of at least eight characters. Click Create account.
+2. Open Categories. Save Food, then Transport.
+3. Open Expenses. Save Pizza under Food for 10 and Taxi under Transport for 5.
+4. Show the $15 dashboard total and the two rows in Reports.
+5. Click the Pizza row, change 10 to 12 and save. The total becomes $17.
+6. Sign out and sign back in to show the records were saved.
+7. Click Taxi and delete it. The total becomes $12.
+
+How to explain the code
+Program.cs builds the screens and handles clicks. Start with BuildExpenses.
+Tracker.cs validates entries and runs SQL. SaveExpense inserts a new row when the ID is zero and updates an existing row otherwise.
+Database.cs connects to Windows SQLite and binds values to question marks in SQL.
+RefreshData reads the saved rows and adds their amounts for the dashboard.
+
+One user can have many categories. One category can have many expenses.
+A category cannot be deleted while it has expenses. Money is stored as cents, so $12.35 is stored as 1235.
+Reports include all dates. The currency is USD.
+
+The database is created in %LOCALAPPDATA%\SimpleExpenseTracker\expenses.db.
+Passwords are salted and hashed. The database file itself is not encrypted. Use sample data for class.
